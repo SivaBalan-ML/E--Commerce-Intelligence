@@ -419,6 +419,7 @@
   const live = { state: null, version: null, connected: false, selected: null, busy: false, confirmReset: null };
   const storeLink = id => `${live.state.storeUrl}?customer=${encodeURIComponent(id)}`;
   const segmentName = n => analytics?.mining.segments.profiles.find(p => p.segment === n)?.name || '';
+  const shopLink = (id, name) => `<a href="${esc(storeLink(id))}" target="_blank" rel="noopener">Open ${esc(name.split(' ')[0])}'s shop</a>`;
 
   function describe(e) {
     switch (e.type) {
@@ -546,11 +547,14 @@
   $('autoRun').addEventListener('click', async () => {
     $('autoRun').disabled = true;
     try {
-      const { sent } = await api('/api/autopilot/run', {});
+      const { notification } = await api('/api/autopilot/run', {});
       await refresh();
-      $('autoNote').textContent = sent ? 'Sent the next message in line.' : "Everyone has had today's messages already.";
+      // kept apart from the daily count line, which is redrawn on every change
+      $('autoSent').innerHTML = notification
+        ? `Sent “${esc(notification.title)}” to <b>${esc(notification.customerName)}</b>, next in line. Only their shop shows it. ${shopLink(notification.customerId, notification.customerName)}`
+        : "Everyone has had today's messages already.";
     } catch (error) {
-      $('autoNote').textContent = error.message;
+      $('autoSent').textContent = error.message;
     }
     $('autoRun').disabled = false;
   });
@@ -572,7 +576,7 @@
     $('send').disabled = true;
     try {
       const { notification } = await api('/api/notifications', { customerId: live.selected, title, message });
-      $('sendResult').textContent = `Message sent to ${notification.customerName}.`;
+      $('sendResult').innerHTML = `Message sent to <b>${esc(notification.customerName)}</b>. Only their shop shows it. ${shopLink(notification.customerId, notification.customerName)}`;
     } catch (error) {
       $('sendResult').textContent = error.message;
     }

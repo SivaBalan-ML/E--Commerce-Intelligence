@@ -742,7 +742,11 @@ def admin_autopilot(db, body):
 
 
 def admin_autopilot_run(db, _body):
-    return {"sent": auto_run(db, force=True)}
+    sent = auto_run(db, force=True)
+    # the admin names who received it, since it goes to the next customer in line
+    latest = "WHERE n.id = (SELECT notification_id FROM auto_send WHERE notification_id IS NOT NULL " \
+             "ORDER BY rowid DESC LIMIT 1)"
+    return {"sent": sent, "notification": notifications(db, latest)[0] if sent else None}
 
 
 def housekeeping(db):
