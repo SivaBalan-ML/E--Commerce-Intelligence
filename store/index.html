@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Solewise · Demo shoe store</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2048%2048%22%3E%3Crect%20width%3D%2248%22%20height%3D%2248%22%20fill%3D%22%230b0b0b%22%2F%3E%3Cpath%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%225.5%22%20stroke-linecap%3D%22round%22%20d%3D%22M35%2011C29%205%2018%209%2018%2015C18%2021%2031%2021%2029%2028C27%2035%2015%2036%2011%2030%22%2F%3E%3Cpath%20fill%3D%22%23e3ff1a%22%20d%3D%22M7%2042C17%2038%2031%2037%2043%2038C33%2039%2024%2041%2017%2045Z%22%2F%3E%3C%2Fsvg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=IBM+Plex+Mono:wght@400;600&family=Manrope:wght@400;600;700&display=swap" />
+  <link href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/regular/style.css" rel="stylesheet" />
+  <link href="store.css" rel="stylesheet" />
+</head>
+<body>
+  <p class="ticker"><span>Demo store. No real payments.</span><b>Black Friday demo sale</b><span class="ticker-end">Made-up shoes and prices</span></p>
+
+  <header class="header">
+    <a class="logo" href="#/"><svg class="lockup" viewBox="8 6 178 72" role="img" aria-label="Solewise"><text x="95" y="52" text-anchor="middle" textLength="171" lengthAdjust="spacingAndGlyphs" fill="currentColor" style="font:400 56px 'Solewise Script',cursive;letter-spacing:0">Solewise</text><path class="swash" d="M30 70C70 62 120 60 172 63C130 66 90 69 62 76Z"/></svg></a>
+    <nav class="links" aria-label="Store">
+      <a href="#/" data-nav="shop">The sale</a>
+      <a href="#/orders" data-nav="orders">My orders</a>
+    </nav>
+    <div class="tools">
+      <label class="shopper">Shopping as
+        <select id="shopper" disabled></select>
+      </label>
+      <button class="icon-btn" id="inboxBtn" type="button" aria-label="Notifications" aria-expanded="false" aria-controls="inbox">
+        <i class="ph ph-bell"></i><span class="count" id="inboxCount" hidden></span>
+      </button>
+      <a class="bag" href="#/cart" aria-label="Bag"><i class="ph ph-handbag"></i>Bag<span class="count" id="cartCount" hidden></span></a>
+    </div>
+  </header>
+
+  <p class="offline" id="offline" role="alert" hidden>
+    The demo server is not responding. Start it with <code>python server.py</code>, then open <code>http://localhost:8766</code>.
+  </p>
+
+  <main id="view" tabindex="-1"><p class="loading">Loading the demo store…</p></main>
+
+  <aside class="inbox" id="inbox" aria-label="Notifications" hidden>
+    <div class="inbox-head">
+      <h2>Your inbox</h2>
+      <button class="icon-btn" id="inboxClose" type="button" aria-label="Close inbox"><i class="ph ph-x"></i></button>
+    </div>
+    <p class="inbox-note">Messages from the Solewise demo admin site. They exist only on this computer.</p>
+    <div id="inboxList"></div>
+  </aside>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <footer class="footer">
+    <b class="logo"><svg class="lockup" viewBox="8 6 178 72" role="img" aria-label="Solewise"><text x="95" y="52" text-anchor="middle" textLength="171" lengthAdjust="spacingAndGlyphs" fill="currentColor" style="font:400 56px 'Solewise Script',cursive;letter-spacing:0">Solewise</text><path class="swash" d="M30 70C70 62 120 60 172 63C130 66 90 69 62 76Z"/></svg></b>
+    <p>A made-up shoe shop built as a demonstration. Your actions here appear on the demo admin site. No real payments, orders or messages.</p>
+  </footer>
+
+  <script src="store.js"></script>
+</body>
+</html>

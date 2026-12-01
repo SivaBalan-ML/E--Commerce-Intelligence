@@ -1,0 +1,12 @@
+# local, private or generated: not shared
+backup/
+assets/
+.claude/
+CLAUDE.md
+data/app.db
+data/*.log
+data/*.building
+data/raw/
+deploy/*.zip
+__pycache__/
+*.pyc

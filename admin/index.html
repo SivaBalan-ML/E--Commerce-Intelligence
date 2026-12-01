@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Solewise · Admin</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2048%2048%22%3E%3Crect%20width%3D%2248%22%20height%3D%2248%22%20fill%3D%22%230b0b0b%22%2F%3E%3Cpath%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%225.5%22%20stroke-linecap%3D%22round%22%20d%3D%22M35%2011C29%205%2018%209%2018%2015C18%2021%2031%2021%2029%2028C27%2035%2015%2036%2011%2030%22%2F%3E%3Cpath%20fill%3D%22%23e3ff1a%22%20d%3D%22M7%2042C17%2038%2031%2037%2043%2038C33%2039%2024%2041%2017%2045Z%22%2F%3E%3C%2Fsvg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11 12 3l9 8v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1Z"/></symbol>
+    <symbol id="i-sales" viewBox="0 0 24 24"><path d="M4 20V10m6 10V4m6 16v-7m5 7H2"/></symbol>
+    <symbol id="i-risk" viewBox="0 0 24 24"><path d="M12 3 2 21h20Zm0 7v5m0 3v.5"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><path d="M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-7 10c0-4 3-6 7-6s7 2 7 6m0-17a3.5 3.5 0 0 1 0 7m2 4c2 1 4 3 4 6"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="M3 4h2l2.5 11h10l2.5-8H6m3 13h.5m8 0h.5"/></symbol>
+    <symbol id="i-trend" viewBox="0 0 24 24"><path d="m3 17 6-6 4 4 8-9m-5 0h5v5"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="m21 3-7 18-3-8-8-3Zm0 0L11 13"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16V10a6 6 0 0 1 12 0v6l2 2H4Zm4 5h4"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Zm0-10v6m0-9v.5"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h12M4 18h16"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14Zm10 3-5-5"/></symbol>
+  </svg>
+
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="#overview"><svg class="lockup" viewBox="8 6 178 72" role="img" aria-label="Solewise"><text x="95" y="52" text-anchor="middle" textLength="171" lengthAdjust="spacingAndGlyphs" fill="currentColor" style="font:400 56px 'Solewise Script',cursive;letter-spacing:0">Solewise</text><path class="swash" d="M30 70C70 62 120 60 172 63C130 66 90 69 62 76Z"/></svg></a>
+    <nav id="nav" aria-label="Main">
+      <a href="#overview">Dashboard</a>
+      <hr>
+      <a href="#warehouse">Sales</a>
+      <a href="#churn">Churn risk<span class="nav-count" id="navBadge" title="Customers at high or medium risk" hidden></span></a>
+      <a href="#segments">Customers<span class="nav-count" id="navCustomers" title="All customers"></span></a>
+      <a href="#rules">Cross-sell</a>
+      <a href="#forecast">Forecast</a>
+      <hr>
+      <a href="#retention">Campaigns</a>
+    </nav>
+    <a class="side-foot" id="navStore" href="#" target="_blank" rel="noopener">Open the shop</a>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+
+  <div class="page">
+    <header class="topbar glass">
+      <button type="button" class="square accent" id="menuBtn" aria-label="Show or hide menu"><svg><use href="#i-menu"/></svg></button>
+      <form class="search" id="searchForm" role="search">
+        <svg><use href="#i-search"/></svg>
+        <input id="search" type="search" placeholder="Search a customer or product" aria-label="Search a customer or product" autocomplete="off">
+        <kbd>Ctrl K</kbd>
+      </form>
+      <div class="top-right">
+        <p class="conn" id="connection">Connecting…</p>
+        <a class="square" href="#retention" aria-label="Unread messages"><svg><use href="#i-bell"/></svg><span class="dot-count" id="bellCount" hidden></span></a>
+        <button type="button" class="square" id="aboutOpen" aria-label="About"><svg><use href="#i-info"/></svg></button>
+      </div>
+    </header>
+
+    <main>
+      <div class="load-error" id="loadError" hidden></div>
+
+      <section data-page="overview">
+        <div class="page-head"><h1>Dashboard</h1><a class="btn primary" href="#retention">New campaign</a></div>
+        <div class="stats" id="ovStats"></div>
+        <div class="two">
+          <article class="card"><h2>Customers by risk</h2><div class="rings" id="ovRings"></div></article>
+          <article class="card"><h2>Sales by month</h2><div class="columns" id="ovQuarters"><p class="note">Loading…</p></div></article>
+        </div>
+        <div class="two wide-left">
+          <article class="card"><h2>Valuable customers to contact</h2><div class="scroll" id="ovTop"></div></article>
+          <article class="card"><h2>Recent activity</h2><div id="ovFeed"></div></article>
+        </div>
+      </section>
+
+      <section data-page="warehouse" hidden>
+        <div class="page-head"><h1>Sales performance</h1></div>
+        <div class="answer" id="whAnswer"></div>
+        <article class="card"><h2>Sales by month</h2><div class="columns" id="salesMonths"><p class="note">Loading…</p></div><p class="note">* Part month.</p></article>
+        <article class="card"><h2>Latest orders</h2><p class="note" id="salesToday"></p><div class="scroll" id="salesOrders"></div></article>
+        <div class="two">
+          <article class="card"><h2>Top customers</h2><div class="scroll" id="salesTop"></div></article>
+          <article class="card"><h2>Sales by customer group</h2><div class="scroll" id="salesGroups"></div></article>
+        </div>
+        <div class="tech">
+          <div class="flow" id="whFlow"></div>
+          <article class="card">
+            <h2>Warehouse queries (SQL)</h2>
+            <div class="toggle wrap" id="whButtons"></div>
+            <div class="scroll" id="whResult"></div>
+            <pre id="whSql" hidden></pre>
+          </article>
+          <article class="card">
+            <h2>Star schema (SQLite)</h2>
+            <div class="star">
+              <div class="a"><b>dim_date</b><span>date_key · date · year · quarter · month · week_start · day_name</span></div>
+              <div class="b"><b>dim_customer</b><span>customer_key · customer_id</span></div>
+              <div class="fact"><b>fact_sales</b><span>sale_id · date_key · customer_key · product_key · country_key · invoice · quantity · unit_price · value · is_cancellation</span></div>
+              <div class="c"><b>dim_product</b><span>product_key · stock_code · description</span></div>
+              <div class="d"><b>dim_country</b><span>country_key · country</span></div>
+            </div>
+            <div class="scroll" id="whCounts"></div>
+          </article>
+        </div>
+        <div class="tour"></div>
+      </section>
+
+      <section data-page="churn" hidden>
+        <div class="page-head"><h1>Churn risk</h1></div>
+        <div class="answer" id="churnAnswer"></div>
+        <div class="two">
+          <article class="card"><h2>Customers by risk level</h2><div class="facts-big" id="churnBands"></div></article>
+        </div>
+        <article class="card">
+          <h2>Valuable customers to contact first</h2>
+          <p class="note">High and medium risk customers with the highest spend.</p>
+          <div class="scroll" id="churnTop"></div>
+        </article>
+        <p class="note">Risk here is based only on the number of days since a customer's last order.</p>
+        <div class="tech">
+          <article class="card"><h2>Churn model: warning accuracy (public dataset)</h2><p class="note" id="churnModelNote"></p><div class="facts-big" id="churnConfusion"></div></article>
+          <article class="card">
+            <h2>Model comparison</h2>
+            <p class="note">Score out of 100 (ROC-AUC): 50 means guessing.</p>
+            <div id="churnModels"></div>
+            <p class="note" id="churnDefinition"></p>
+            <div class="scroll" id="churnTable"></div>
+            <p class="note" id="churnCaveat"></p>
+          </article>
+        </div>
+        <div class="tour"></div>
+      </section>
+
+      <section data-page="segments" hidden>
+        <div class="page-head"><h1>Customer groups</h1></div>
+        <div class="answer" id="segAnswer"></div>
+        <div class="groups" id="segGroups"></div>
+        <article class="card"><h2>All customers, newest account first</h2><div class="scroll tall" id="segAll"></div></article>
+        <article class="card"><h2>Customers compared with revenue</h2><div class="legend"><span><i style="background:var(--s3)"></i>Customers</span><span><i style="background:var(--s1)"></i>Revenue</span></div><div id="segBars"></div></article>
+        <div class="tech"><article class="card"><h2>K-Means clustering</h2><p class="note" id="segTech"></p></article></div>
+        <div class="tour"></div>
+      </section>
+
+      <section data-page="rules" hidden>
+        <div class="page-head"><h1>Cross-sell opportunities</h1></div>
+        <div class="answer" id="rulesAnswer"></div>
+        <article class="card">
+          <label class="field">Search products<input id="ruleSearch" type="search" placeholder="e.g. runner"></label>
+          <div class="toggle wrap" id="ruleExamples"><button type="button" data-term="runner">Runner</button><button type="button" data-term="court">Court</button><button type="button" data-term="slip">Slip-On</button><button type="button" data-term="">All</button></div>
+          <div class="scroll" id="rulesTable"></div>
+          <p class="note" id="rulesCount"></p>
+        </article>
+        <div class="tech"><article class="card"><h2>FP-Growth (public dataset)</h2><p class="note" id="rulesTech"></p><div class="scroll" id="rulesDataset"></div><p class="note">The shoe pairs above are a simple count over the sample customers' purchases, not FP-Growth.</p></article></div>
+        <div class="tour"></div>
+      </section>
+
+      <section data-page="forecast" hidden>
+        <div class="page-head"><h1>Sales forecast</h1></div>
+        <div class="answer" id="fcAnswer"></div>
+        <article class="card">
+          <div class="card-head"><h2>Actual sales compared with forecast (typical week = 100)</h2>
+            <div class="toggle tech" id="fcToggle"><button type="button" data-h="1" aria-pressed="true">1 week ahead</button><button type="button" data-h="4" aria-pressed="false">4 weeks ahead</button></div>
+          </div>
+          <div class="legend"><span><i style="background:var(--ink)"></i>Actual</span><span><i style="background:var(--s2)"></i>Forecast</span><span class="tech"><i style="background:var(--s3)"></i>Random Forest</span></div>
+          <div class="chart" id="fcChart"></div>
+          <details><summary>Show as a table</summary><div class="scroll" id="fcData"></div></details>
+        </article>
+        <article class="card"><h2>Next four weeks</h2><div id="fcNext"></div></article>
+        <div class="tech">
+          <article class="card"><h2>Method comparison</h2><p class="note">Smaller is better.</p><div class="scroll" id="fcErrors"></div><div class="scroll" id="fcTech"></div></article>
+        </div>
+        <div class="tour"></div>
+      </section>
+
+      <section data-page="retention" hidden>
+        <div class="page-head"><h1>Campaigns</h1></div>
+        <div class="answer"><strong>Messages go out automatically every day, more often to customers likely to leave.</strong><span>You can also send one yourself and follow it from sent to read.</span></div>
+
+        <article class="card">
+          <div class="card-head"><h2>Automatic messages</h2>
+            <div class="auto-actions"><button type="button" class="btn small" id="autoToggle" aria-pressed="true">Automatic: on</button><button type="button" class="btn small primary" id="autoRun">Send the next one now</button></div>
+          </div>
+          <div class="scroll" id="autoPlan"></div>
+          <p class="note" id="autoNote"></p>
+        </article>
+
+        <article class="card">
+          <h2>Your message progress</h2>
+          <ol class="check" id="rtCheck"></ol>
+        </article>
+
+        <div class="two">
+          <article class="card">
+            <h2>Customers at risk</h2>
+            <p class="note">Highest risk first.</p>
+            <div class="scroll tall" id="rtShoppers"></div>
+          </article>
+          <article class="card">
+            <h2>New message</h2>
+            <form id="sendForm">
+              <label class="field">Customer<select id="customer"></select></label>
+              <div id="context"></div>
+              <label class="field">Template<select id="template">
+                <option value="picks">We've saved your picks</option>
+                <option value="news">New since your last visit</option>
+                <option value="custom">Write my own</option>
+              </select></label>
+              <label class="field">Title<input id="title" maxlength="80" required></label>
+              <label class="field">Message<textarea id="message" maxlength="400" rows="3" required></textarea></label>
+              <button class="btn primary big" id="send" type="submit"><svg><use href="#i-send"/></svg>Send message</button>
+              <p class="note" id="sendResult" role="status"></p>
+            </form>
+          </article>
+        </div>
+        <article class="card"><h2>Sent messages</h2><div class="scroll" id="rtNotes"></div></article>
+        <article class="card"><h2>Recent activity</h2><div id="rtFeed"></div></article>
+        <div class="tour"></div>
+      </section>
+    </main>
+
+    <footer class="foot"><span>Solewise · demonstration product</span></footer>
+  </div>
+
+  <dialog id="about" class="glass">
+    <h2>About this demonstration</h2>
+    <p>Analytics use the public Online Retail II dataset: Chen, D. (2012), UCI Machine Learning Repository, doi.org/10.24432/C5CG6D, licensed CC BY 4.0.</p>
+    <p>Amounts from the dataset are converted from British pounds at a fixed ₹<span id="rate"></span> = £1.</p>
+    <p>The business screens show made-up customers (50 to start, with a few new accounts each day) with made-up shoe purchases, a few of them added automatically each day. The risk bands for these customers come from a simple rule (days since the last order). The churn model, trained and tested on the dataset above, is shown in the technical view.</p>
+    <p>Customer names, store products and store activity are sample data. Messages and orders are simulated.</p>
+    <div class="about-actions">
+      <button type="button" class="btn primary" id="techToggle" aria-pressed="false">Show technical view</button>
+      <button type="button" class="btn" id="reset">Reset activity</button>
+      <button type="button" class="btn" id="aboutClose">Close</button>
+    </div>
+  </dialog>
+
+  <div class="tip glass" id="tip" hidden></div>
+  <script src="admin.js"></script>
+</body>
+</html>

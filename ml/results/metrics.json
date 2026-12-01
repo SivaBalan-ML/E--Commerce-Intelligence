@@ -1,0 +1,207 @@
+{
+  "dataset": "UCI Online Retail II (CC BY 4.0), https://doi.org/10.24432/C5CG6D",
+  "churn_definition": "bought in the 365 days before the cutoff, no order in the 90 days from it",
+  "cleaning": {
+    "raw rows": 1067371,
+    "after removing exact duplicates": 1033036,
+    "after removing non-product codes": 1027056,
+    "after removing invalid quantity or price": 1021128
+  },
+  "lines_without_customer_id": 226965,
+  "snapshots": [
+    {
+      "cutoff": "2010-12-14",
+      "use": "train",
+      "customers": 4217,
+      "churn_rate": 0.6938581930282192
+    },
+    {
+      "cutoff": "2011-03-14",
+      "use": "train",
+      "customers": 4285,
+      "churn_rate": 0.6282380396732788
+    },
+    {
+      "cutoff": "2011-06-12",
+      "use": "train",
+      "customers": 4318,
+      "churn_rate": 0.6387216303844372
+    },
+    {
+      "cutoff": "2011-09-10",
+      "use": "test",
+      "customers": 4306,
+      "churn_rate": 0.4928007431490943
+    }
+  ],
+  "features": [
+    "recency_days",
+    "tenure_days",
+    "orders",
+    "spend",
+    "avg_order_value",
+    "avg_gap_days",
+    "orders_last_90d",
+    "spend_last_90d",
+    "distinct_products",
+    "cancelled_invoices"
+  ],
+  "selected_on_validation": "Gradient Boosting",
+  "flag_everyone_baseline": {
+    "precision": 0.4928007431490943,
+    "recall": 1.0,
+    "f1": 0.6602364654635967,
+    "accuracy": 0.4928007431490943
+  },
+  "results": {
+    "Recency rule": {
+      "validation_roc_auc": 0.7468765688626094,
+      "settings": {},
+      "roc_auc": 0.7070835620552868,
+      "pr_auc": 0.6596730232471264,
+      "precision": 0.56036784336992,
+      "recall": 0.8901979264844486,
+      "f1": 0.6877844529401056,
+      "accuracy": 0.6017185322805387,
+      "threshold": 30.0,
+      "churn_rate_in_top_10pct": 0.7232558139534884,
+      "confusion": {
+        "true_stay": 702,
+        "false_alarm": 1482,
+        "missed_churn": 233,
+        "caught_churn": 1889
+      },
+      "roc_auc_95ci": [
+        0.6924826447505901,
+        0.7224160985053248
+      ],
+      "gain_over_rule_95ci": [
+        0.0,
+        0.0
+      ]
+    },
+    "Logistic Regression": {
+      "validation_roc_auc": 0.7995827987579257,
+      "settings": {
+        "C": 10.0
+      },
+      "roc_auc": 0.7662431426569033,
+      "pr_auc": 0.7126095566891403,
+      "precision": 0.5995182174043963,
+      "recall": 0.9382657869934025,
+      "f1": 0.7315818482454529,
+      "accuracy": 0.6607059916395727,
+      "threshold": 0.5062230775519325,
+      "churn_rate_in_top_10pct": 0.7697674418604651,
+      "confusion": {
+        "true_stay": 854,
+        "false_alarm": 1330,
+        "missed_churn": 131,
+        "caught_churn": 1991
+      },
+      "mean_predicted_churn": 0.6712103379126715,
+      "roc_auc_95ci": [
+        0.7531836155825488,
+        0.780120629862016
+      ],
+      "gain_over_rule_95ci": [
+        0.048196532422594404,
+        0.06942642342332322
+      ]
+    },
+    "Decision Tree": {
+      "validation_roc_auc": 0.7849243924434282,
+      "settings": {
+        "max_depth": 6
+      },
+      "roc_auc": 0.7551922041201022,
+      "pr_auc": 0.6950819867406687,
+      "precision": 0.577304964539007,
+      "recall": 0.9590009425070688,
+      "f1": 0.7207366743403577,
+      "accuracy": 0.6337668369716675,
+      "threshold": 0.4594594594594595,
+      "churn_rate_in_top_10pct": 0.7441860465116279,
+      "confusion": {
+        "true_stay": 694,
+        "false_alarm": 1490,
+        "missed_churn": 87,
+        "caught_churn": 2035
+      },
+      "mean_predicted_churn": 0.6642973446312995,
+      "roc_auc_95ci": [
+        0.7413836692963895,
+        0.7695135865190932
+      ],
+      "gain_over_rule_95ci": [
+        0.03568446341415889,
+        0.059573368506093134
+      ]
+    },
+    "Random Forest": {
+      "validation_roc_auc": 0.7960408880459641,
+      "settings": {
+        "min_samples_leaf": 80
+      },
+      "roc_auc": 0.7676329521876176,
+      "pr_auc": 0.7149900943440629,
+      "precision": 0.5992790627816161,
+      "recall": 0.9401508011310085,
+      "f1": 0.7319757842597688,
+      "accuracy": 0.6607059916395727,
+      "threshold": 0.5120437817032127,
+      "churn_rate_in_top_10pct": 0.7767441860465116,
+      "confusion": {
+        "true_stay": 850,
+        "false_alarm": 1334,
+        "missed_churn": 127,
+        "caught_churn": 1995
+      },
+      "mean_predicted_churn": 0.6631586411445034,
+      "roc_auc_95ci": [
+        0.754278594014988,
+        0.7810659176791206
+      ],
+      "gain_over_rule_95ci": [
+        0.04923609372016713,
+        0.07179227634234292
+      ]
+    },
+    "Gradient Boosting": {
+      "validation_roc_auc": 0.8021853675089716,
+      "settings": {
+        "learning_rate": 0.02,
+        "max_leaf_nodes": 7
+      },
+      "roc_auc": 0.769415257221572,
+      "pr_auc": 0.7190747309234147,
+      "precision": 0.590975681218869,
+      "recall": 0.9505183788878416,
+      "f1": 0.7288166214995483,
+      "accuracy": 0.6514166279609847,
+      "threshold": 0.47404376570646223,
+      "churn_rate_in_top_10pct": 0.786046511627907,
+      "confusion": {
+        "true_stay": 788,
+        "false_alarm": 1396,
+        "missed_churn": 105,
+        "caught_churn": 2017
+      },
+      "mean_predicted_churn": 0.6638670543354976,
+      "roc_auc_95ci": [
+        0.7565322792063791,
+        0.7828158349618854
+      ],
+      "gain_over_rule_95ci": [
+        0.05138538481353591,
+        0.07285837592171404
+      ]
+    }
+  },
+  "versions": {
+    "python": "3.11.9",
+    "pandas": "3.0.6",
+    "numpy": "2.4.6",
+    "scikit-learn": "1.9.1"
+  }
+}

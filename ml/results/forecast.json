@@ -1,0 +1,109 @@
+{
+  "unit": "weekly net sales, GBP",
+  "weeks": 104,
+  "first_week": "2009-12-07",
+  "last_week": "2011-11-28",
+  "test_from": "2011-06-06",
+  "validation_from": "2010-12-06",
+  "average_test_week": 216891.8161538462,
+  "1_week_ahead": {
+    "selected_on_validation": "Same week last year",
+    "results": {
+      "Last known week": {
+        "validation_mae": 41659.37269230769,
+        "settings": {},
+        "mae": 45266.521153846144,
+        "mse": 3173969951.1061807,
+        "rmse": 56337.997400566,
+        "mape": 21.118484148919165
+      },
+      "Average of last 4 weeks": {
+        "validation_mae": 47374.91355769231,
+        "settings": {},
+        "mae": 34797.57105769231,
+        "mse": 2371687258.942945,
+        "rmse": 48699.97185772231,
+        "mape": 15.169388770408206
+      },
+      "Same week last year": {
+        "validation_mae": 28958.520384615385,
+        "settings": {},
+        "mae": 31753.367692307693,
+        "mse": 1739175826.2676466,
+        "rmse": 41703.427032651,
+        "mape": 15.40003773168628
+      },
+      "Linear Regression": {
+        "validation_mae": 41087.27294942554,
+        "settings": {
+          "inputs": "recent weeks"
+        },
+        "mae": 43400.8011352229,
+        "mse": 3115409017.3456135,
+        "rmse": 55815.84915904813,
+        "mape": 18.952303787824505
+      },
+      "Random Forest": {
+        "validation_mae": 38855.52365308838,
+        "settings": {
+          "inputs": "recent weeks + calendar",
+          "min_samples_leaf": 2
+        },
+        "mae": 35269.07198842456,
+        "mse": 2045669635.7434084,
+        "rmse": 45229.07953676936,
+        "mape": 15.77938087618556
+      }
+    }
+  },
+  "4_week_ahead": {
+    "selected_on_validation": "Same week last year",
+    "results": {
+      "Last known week": {
+        "validation_mae": 65698.11038461539,
+        "settings": {},
+        "mae": 48407.61807692308,
+        "mse": 4014365756.543619,
+        "rmse": 63359.022692459665,
+        "mape": 21.1819861104965
+      },
+      "Average of last 4 weeks": {
+        "validation_mae": 59538.626442307694,
+        "settings": {},
+        "mae": 45913.607596153844,
+        "mse": 3741622670.9510975,
+        "rmse": 61168.80472063434,
+        "mape": 19.818009802509764
+      },
+      "Same week last year": {
+        "validation_mae": 28958.520384615385,
+        "settings": {},
+        "mae": 31753.367692307693,
+        "mse": 1739175826.2676466,
+        "rmse": 41703.427032651,
+        "mape": 15.40003773168628
+      },
+      "Linear Regression": {
+        "validation_mae": 74790.80720981702,
+        "settings": {
+          "inputs": "recent weeks"
+        },
+        "mae": 52678.46548471041,
+        "mse": 5154332688.623644,
+        "rmse": 71793.6813976247,
+        "mape": 21.256996672202913
+      },
+      "Random Forest": {
+        "validation_mae": 58777.25358423373,
+        "settings": {
+          "inputs": "recent weeks + calendar",
+          "min_samples_leaf": 5
+        },
+        "mae": 38054.24451930443,
+        "mse": 2044534242.7330008,
+        "rmse": 45216.526212580735,
+        "mape": 17.594773102138774
+      }
+    }
+  }
+}

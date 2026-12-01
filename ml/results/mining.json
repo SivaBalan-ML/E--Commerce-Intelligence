@@ -1,0 +1,109 @@
+{
+  "segments": {
+    "as_of": "2011-12-10",
+    "features": [
+      "recency_days",
+      "orders",
+      "spend"
+    ],
+    "chosen_k": 3,
+    "selection": [
+      {
+        "k": 2,
+        "inertia": 6392.854028082265,
+        "silhouette": 0.4327966052994155,
+        "davies_bouldin": 0.8951370320642777,
+        "stability": 0.9923069467168094
+      },
+      {
+        "k": 3,
+        "inertia": 4820.790318086726,
+        "silhouette": 0.3429364591712921,
+        "davies_bouldin": 1.0387584472992157,
+        "stability": 0.970560619186935
+      },
+      {
+        "k": 4,
+        "inertia": 3910.4837711733876,
+        "silhouette": 0.33547674973668756,
+        "davies_bouldin": 1.009682309292681,
+        "stability": 0.9235616446704462
+      },
+      {
+        "k": 5,
+        "inertia": 3294.242286186029,
+        "silhouette": 0.3171422887466215,
+        "davies_bouldin": 0.9903315332343684,
+        "stability": 0.939228210790439
+      },
+      {
+        "k": 6,
+        "inertia": 2841.546883400212,
+        "silhouette": 0.3117174457940383,
+        "davies_bouldin": 1.0153950399899316,
+        "stability": 0.9330329534701797
+      },
+      {
+        "k": 7,
+        "inertia": 2545.1353390256368,
+        "silhouette": 0.30879265448205345,
+        "davies_bouldin": 0.9700205205846881,
+        "stability": 0.9677784966944458
+      },
+      {
+        "k": 8,
+        "inertia": 2328.855236830497,
+        "silhouette": 0.30509386745709016,
+        "davies_bouldin": 0.9891046794570869,
+        "stability": 0.8390011199777343
+      }
+    ],
+    "profiles": [
+      {
+        "segment": 1,
+        "customers": 666,
+        "customer_share": 0.1563013377141516,
+        "spend_share": 0.6409516393496381,
+        "median_recency_days": 8.0,
+        "median_orders": 10.0,
+        "median_spend": 3735.7999999999997,
+        "name": "Frequent high spenders"
+      },
+      {
+        "segment": 2,
+        "customers": 1635,
+        "customer_share": 0.3837127434874443,
+        "spend_share": 0.2754996214511574,
+        "median_recency_days": 29.0,
+        "median_orders": 3.0,
+        "median_spend": 1049.7,
+        "name": "Regular shoppers"
+      },
+      {
+        "segment": 3,
+        "customers": 1960,
+        "customer_share": 0.4599859187984041,
+        "spend_share": 0.0835487391992046,
+        "median_recency_days": 135.0,
+        "median_orders": 1.0,
+        "median_spend": 294.885,
+        "name": "Occasional, lapsing"
+      }
+    ]
+  },
+  "rules": {
+    "min_support": 0.01,
+    "min_baskets": 301,
+    "min_confidence": 0.3,
+    "max_items_per_set": 3,
+    "mined_baskets": 30019,
+    "later_baskets": 6575,
+    "frequent_itemsets": 897,
+    "rules": 531,
+    "median_confidence": 0.5024752475247525,
+    "median_lift": 10.285719478908286,
+    "median_later_confidence": 0.47194144301150226,
+    "median_later_lift": 12.422756494386299,
+    "share_with_later_lift_above_1": 0.9981167608286252
+  }
+}
